@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+/* Class-based dark mode variant (html has class="dark") */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope', 'Inter', sans-serif;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(17, 19, 21, 0.35);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 64px 0 rgba(0, 0, 0, 0.6);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-card-interactive {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-interactive:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Custom Scrollbar for Forecast/Horizontal Scrollers */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Ambient glow & patterns */
+.dashboard-grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-spin-slow {
+  animation: spin-ring 0.9s linear infinite;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+#root {
+  width: 100%;
+}
+
+/* —— Weather atmosphere (CSS-only, GPU-friendly) —— */
+.atmosphere-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(186, 230, 253, 0.55) 0%, rgba(255, 255, 255, 0) 60%);
+}
+.dark .atmosphere-base {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0) 68%);
+}
+
+@keyframes sw-sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+.atmosphere-sun {
+  position: absolute;
+  right: 6%;
+  top: 8%;
+  width: 76px;
+  height: 76px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff7d6 0%, #fbbf24 55%, rgba(251, 191, 36, 0) 72%);
+  box-shadow: 0 0 55px rgba(251, 191, 36, 0.55);
+  animation: sw-sun-pulse 6.5s ease-in-out infinite;
+}
+.atmosphere-ray {
+  position: absolute;
+  right: 2%;
+  top: 4%;
+  width: 120px;
+  height: 120px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgba(253, 224, 71, 0.35), transparent 40%, transparent 100%);
+  opacity: 0.45;
+  filter: blur(1px);
+  animation: spin-ring 28s linear infinite;
+}
+
+.atmosphere-moon {
+  position: absolute;
+  right: 10%;
+  top: 10%;
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #f8fafc 0%, #cbd5e1 55%, rgba(148, 163, 184, 0) 70%);
+  box-shadow: 0 0 40px rgba(148, 163, 184, 0.55);
+  opacity: 0.85;
+}
+.atmosphere-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 32% 12%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 58% 22%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.1px 1.1px at 78% 16%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.3px 1.3px at 88% 30%, rgba(255, 255, 255, 0.8), transparent);
+  opacity: 0.55;
+}
+
+@keyframes sw-cloud-drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+.atmosphere-cloud {
+  position: absolute;
+  bottom: 10%;
+  height: 48px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.65);
+  opacity: 0.55;
+  animation: sw-cloud-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.dark .atmosphere-cloud {
+  background: rgba(148, 163, 184, 0.35);
+  opacity: 0.45;
+}
+.atmosphere-cloud.c1 {
+  width: 42%;
+  left: -8%;
+  animation-duration: 40s;
+}
+.atmosphere-cloud.c2 {
+  width: 36%;
+  left: 20%;
+  bottom: 18%;
+  animation-duration: 48s;
+  opacity: 0.4;
+}
+.atmosphere-cloud.c3 {
+  width: 30%;
+  right: -6%;
+  left: auto;
+  bottom: 14%;
+  animation-duration: 36s;
+}
+
+@keyframes sw-rain {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 120px;
+  }
+}
+.atmosphere-rain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+    -8deg,
+    rgba(59, 130, 246, 0) 0,
+    rgba(59, 130, 246, 0) 6px,
+    rgba(59, 130, 246, 0.35) 6px,
+    rgba(59, 130, 246, 0.35) 10px
+  );
+  animation: sw-rain 5.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sw-snow {
+  from {
+    transform: translateY(-20px);
+  }
+  to {
+    transform: translateY(40px);
+  }
+}
+.atmosphere-snow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  background-image: radial-gradient(2px 2px at 10% 10%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 30% 20%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 70% 15%, rgba(255, 255, 255, 0.85), transparent);
+  animation: sw-snow 7s linear infinite;
+}
+
+.atmosphere-fog {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 50% at 50% 80%, rgba(226, 232, 240, 0.55), transparent 70%);
+  opacity: 0.55;
+  filter: blur(1px);
+}
+.dark .atmosphere-fog {
+  background: radial-gradient(60% 50% at 50% 80%, rgba(51, 65, 85, 0.55), transparent 70%);
+}

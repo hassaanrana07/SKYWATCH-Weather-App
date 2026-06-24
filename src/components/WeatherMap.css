@@ -1,0 +1,104 @@
+/* Custom styles to override default Leaflet popup styling and create pulsing effects */
+
+/* Remove default popup padding and background to let our custom Tailwind div shine */
+.custom-weather-popup .leaflet-popup-content-wrapper,
+.custom-weather-popup .leaflet-popup-tip {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.custom-weather-popup .leaflet-popup-content {
+  margin: 0 !important;
+  line-height: normal;
+}
+
+/* Glassmorphic weather popup overrides */
+.glass-popup-content {
+  background: rgba(17, 19, 21, 0.8) !important;
+  backdrop-filter: blur(16px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  color: white !important;
+  border-radius: 18px;
+}
+
+/* Pulse location marker */
+.pulse-marker {
+  width: 14px;
+  height: 14px;
+  background-color: #ff9f43; /* Amber accent */
+  border-radius: 50%;
+  position: relative;
+  border: 2px solid white;
+  box-shadow: 0 0 10px rgba(255, 159, 67, 0.8);
+}
+
+.pulse-marker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 159, 67, 0.5);
+  border-radius: 50%;
+  animation: pulse 2.2s infinite ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Cloud drift tile overlay animation */
+@keyframes cloud-drift {
+  0% { filter: opacity(0.55) contrast(1.1) translate(0px, 0px); }
+  50% { filter: opacity(0.62) contrast(1.15) translate(8px, 4px); }
+  100% { filter: opacity(0.55) contrast(1.1) translate(0px, 0px); }
+}
+
+.clouds-tile-layer {
+  animation: cloud-drift 24s ease-in-out infinite;
+}
+
+/* Rain precipitation drift tile animation */
+@keyframes rain-drift {
+  0% { filter: opacity(0.6) hue-rotate(0deg) translate(0px, 0px); }
+  50% { filter: opacity(0.7) hue-rotate(10deg) translate(-6px, 12px); }
+  100% { filter: opacity(0.6) hue-rotate(0deg) translate(0px, 0px); }
+}
+
+.rain-tile-layer {
+  animation: rain-drift 12s ease-in-out infinite;
+}
+
+/* Wind particles flowing line SVG */
+@keyframes wind-flow {
+  0% { stroke-dashoffset: 35; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.wind-particle-line {
+  stroke-dasharray: 10 15;
+  animation: wind-flow 4s linear infinite;
+  stroke: rgba(147, 197, 253, 0.45); /* Light blue tint */
+}
+
+/* Cyclonic storm rotation icon */
+@keyframes cyclonic-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.storm-rotation-icon {
+  animation: cyclonic-spin 6s linear infinite;
+  transform-origin: center;
+}
